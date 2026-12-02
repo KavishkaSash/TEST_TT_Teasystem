@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"name": "tmod",
+			"path": "."
+		}
+	],
+	"settings": {
+		"conventionalCommits.scopes": [
+			"Access",
+			"Tea_room Changes",
+			"O2_request",
+			"Sample-Sending ",
+			"DHL-INTEGRATION",
+			"Supplier-Audit",
+			"FEDEX-INTERGRATION"
+		]
+	}
+}

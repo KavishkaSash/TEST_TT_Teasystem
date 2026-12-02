@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tt-tea-system",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat: Buffer, xml2js and other Node APIs used by API routes.
+  // global_fetch_strictly_public: route fetch() to public hosts (Odoo, FedEx, DHL) over the internet.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Lets the worker call itself (used by OpenNext for cache revalidation).
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tt-tea-system"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+
+  // Server-side secrets (SERVER_API_KEY, ODOO_*, FEDEX_*, DHL_*, AZURE_CLIENT_SECRET,
+  // SESSION_SECRET, APP_LOGIN_*, SUPABASE_SERVICE_ROLE_KEY) are NOT stored here.
+  // Set them with:  pnpm wrangler secret put <NAME>            (production)
+  //                 pnpm wrangler secret put <NAME> --env test (test)
+  // NEXT_PUBLIC_* values are inlined at build time, so they must be present when `pnpm cf:build` runs.
+
+  "env": {
+    "test": {
+      // Separate worker for the test/UAT deployment. Give it its own SERVER_API_BASE_URL /
+      // SERVER_API_KEY secrets — the APP_ENV=test swap in next.config.js only runs at build
+      // time and does not apply inside a Worker.
+      "name": "tt-tea-system-test",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "tt-tea-system-test"
+        }
+      ]
+    }
+  }
+}

@@ -606,6 +606,12 @@ export function developerLoginEnabledForHostname(
     return true
   }
 
+  // Test deployments (APP_ENV=test) allow developer login on any host.
+  // NODE_ENV can't be used for this: `next build` inlines it as 'production'.
+  if (process.env.APP_ENV === 'test') {
+    return true
+  }
+
   return isLoopbackHostname(hostname)
 }
 
